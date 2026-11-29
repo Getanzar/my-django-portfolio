@@ -1,0 +1,45 @@
+{% load static %}
+<section id="projects">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-tag">MY WORK</span>
+            <h2 class="section-heading mt-3">Featured Projects</h2>
+            <p class="section-subheading mx-auto">Here are some of the real-world applications I've designed, developed and deployed using modern technologies.</p>
+        </div>
+
+        <div class="row g-4">
+            {% for project in projects %}
+            <div class="{% if project.featured %}col-12{% else %}col-lg-6{% endif %}">
+                <article class="project-card{% if project.featured %} project-card-featured{% endif %}">
+                    <a class="project-image" href="{% url 'project_detail' project.pk %}" aria-label="View {{ project.title }} details">
+                        {% if project.cover_image_url %}
+                            <img src="{{ project.cover_image_url }}" alt="{{ project.title }} project screenshot" loading="lazy">
+                        {% elif project.title == "ZIYAMART — E-commerce Marketplace" %}
+                            <img src="{% static 'images/projects/ziyamart/shop-home.png' %}" alt="ZIYAMART storefront for shopping, food, and groceries" loading="lazy">
+                        {% elif project.title == "Codly AI — Local Coding Assistant" %}
+                            <img src="{% static 'images/projects/codly/codly-workspace.png' %}" alt="Codly desktop AI coding assistant connected to a local Qwen coder model" loading="lazy">
+                        {% else %}
+                            <span class="project-image-placeholder"><i class="fas fa-images" aria-hidden="true"></i><span>Project screenshots can be added in Admin</span></span>
+                        {% endif %}
+                    </a>
+                    <div class="project-content">
+                        <div class="project-overline">{% if project.featured %}Featured project{% elif project.title == "Codly AI — Local Coding Assistant" %}AI &amp; developer tooling{% else %}Project{% endif %}</div>
+                        <h3>{{ project.title }}</h3>
+                        <p>{{ project.short_description|default:project.description|truncatechars:220 }}</p>
+                        <div class="project-stack">
+                            {% for tech in project.technologies.split %}<span>{{ tech }}</span>{% endfor %}
+                        </div>
+                        <div class="project-buttons mt-4">
+                            <a href="{% url 'project_detail' project.pk %}" class="btn btn-primary">Case study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                            {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Live project <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>{% endif %}
+                            {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="project-github" aria-label="{{ project.title }} on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>{% endif %}
+                        </div>
+                    </div>
+                </article>
+            </div>
+            {% empty %}
+            <div class="col-12"><p class="project-empty">Projects are being added. Check back soon.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

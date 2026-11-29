@@ -32,6 +32,8 @@
           <figure class="project-gallery-item"><img src="{% static 'images/projects/ziyamart/groceries.png' %}" alt="ZIYAMART grocery shopping page with delivery area and categories" loading="lazy"><figcaption>Local grocery browsing and delivery experience</figcaption></figure>
           <figure class="project-gallery-item"><img src="{% static 'images/projects/ziyamart/food-dark-mode.png' %}" alt="ZIYAMART food delivery experience in dark mode" loading="lazy"><figcaption>Food discovery with a dark theme</figcaption></figure>
           <figure class="project-gallery-item"><img src="{% static 'images/projects/ziyamart/operations-dashboard.png' %}" alt="ZIYAMART operations dashboard for commerce and local delivery" loading="lazy"><figcaption>Operations dashboard for orders, sellers, customers, and delivery</figcaption></figure>
+          {% elif project.title == "Codly AI — Local Coding Assistant" %}
+          <figure class="project-gallery-item project-gallery-cover"><img src="{% static 'images/projects/codly/codly-workspace.png' %}" alt="Codly desktop workspace connected to a local Qwen coder model through Ollama" loading="lazy"><figcaption>Codly connects project-aware coding tools to a configurable Ollama model</figcaption></figure>
           {% elif project.cover_image_url %}
           <figure class="project-gallery-item project-gallery-cover"><img src="{{ project.cover_image_url }}" alt="{{ project.title }} screenshot"></figure>
           {% else %}

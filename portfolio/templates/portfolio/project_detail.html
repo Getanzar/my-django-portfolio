@@ -1,4 +1,5 @@
 {% extends 'portfolio/base.html' %}
+{% load static %}
 {% block title %}{{ project.title }} | Anzar Ul Haq{% endblock %}
 
 {% block content %}
@@ -26,7 +27,12 @@
           {% if screenshot.caption %}<figcaption>{{ screenshot.caption }}</figcaption>{% endif %}
         </figure>
         {% empty %}
-          {% if project.cover_image_url %}
+          {% if project.title == "ZIYAMART — E-commerce Marketplace" %}
+          <figure class="project-gallery-item"><img src="{% static 'images/projects/ziyamart/shop-home.png' %}" alt="ZIYAMART customer storefront with shop, food, and grocery sections" loading="lazy"><figcaption>One storefront for shopping, food, and groceries</figcaption></figure>
+          <figure class="project-gallery-item"><img src="{% static 'images/projects/ziyamart/groceries.png' %}" alt="ZIYAMART grocery shopping page with delivery area and categories" loading="lazy"><figcaption>Local grocery browsing and delivery experience</figcaption></figure>
+          <figure class="project-gallery-item"><img src="{% static 'images/projects/ziyamart/food-dark-mode.png' %}" alt="ZIYAMART food delivery experience in dark mode" loading="lazy"><figcaption>Food discovery with a dark theme</figcaption></figure>
+          <figure class="project-gallery-item"><img src="{% static 'images/projects/ziyamart/operations-dashboard.png' %}" alt="ZIYAMART operations dashboard for commerce and local delivery" loading="lazy"><figcaption>Operations dashboard for orders, sellers, customers, and delivery</figcaption></figure>
+          {% elif project.cover_image_url %}
           <figure class="project-gallery-item project-gallery-cover"><img src="{{ project.cover_image_url }}" alt="{{ project.title }} screenshot"></figure>
           {% else %}
           <div class="project-gallery-empty"><i class="fas fa-images" aria-hidden="true"></i><p>Project screenshots can be added in Django Admin.</p></div>

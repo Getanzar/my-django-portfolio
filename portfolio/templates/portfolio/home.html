@@ -24,11 +24,15 @@
                 <div class="hero-buttons mt-5">
                     <a href="#projects" class="btn btn-primary btn-lg">Explore Projects <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
                     <a href="#contact" class="btn btn-outline-light btn-lg ms-3">Get in touch <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    {% if cv_url %}<a href="{{ cv_url }}" download class="cv-link"><i class="fas fa-download" aria-hidden="true"></i> Download CV</a>{% endif %}
+                </div>
+                <div class="resume-picker mt-4" aria-label="Choose a resume to download">
+                    <span class="resume-picker-label">Recruiter resumes</span>
+                    <a href="{% static 'resumes/Anzar_Ul_Haq_Python_Developer_Resume.pdf' %}" download><i class="fas fa-download" aria-hidden="true"></i> Python Developer</a>
+                    <a href="{% static 'resumes/Anzar_Ul_Haq_Data_Analyst_Resume.pdf' %}" download><i class="fas fa-download" aria-hidden="true"></i> Data Analyst</a>
                 </div>
                 <div class="hero-social mt-4" aria-label="Social links">
                     <a href="https://github.com/Getanzar" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/anzar-ul-haq-2012a537b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.linkedin.com/in/anzar-ul-ha/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
                     <a href="mailto:ulhaqanzar444@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
                 </div>
             </div>
@@ -82,31 +86,8 @@
 
                 </h3>
 
-                <p class="about-text">
-
-                    I'm a self-taught Python developer passionate about solving
-                    real-world business problems with clean, maintainable code.
-                    My expertise includes Django, REST APIs, PostgreSQL,
-                    deployment, automation and backend architecture.
-
-                </p>
-
-                <p class="about-text">
-
-                    Beyond web development, I completed the IBM Data Science
-                    Professional Certificate where I worked with Python,
-                    Pandas, NumPy, data visualization and machine learning
-                    fundamentals.
-
-                </p>
-
-                <p class="about-text">
-
-                    I enjoy building production-ready software—from business
-                    websites and e-commerce platforms to REST APIs and data
-                    driven applications.
-
-                </p>
+                <p class="about-text">I'm a self-taught Python developer focused on building useful, production-ready applications with Django. I take projects from authentication and APIs through integrations, deployment, and the user experience.</p>
+                <p class="about-text">I also hold the IBM Data Science Professional Certificate and work with Python data tools and machine-learning fundamentals. I enjoy applying engineering and analysis to practical business problems.</p>
 
             </div>
 
@@ -290,6 +271,23 @@
 
     </div>
 
+</section>
+
+<!-- ========================================= -->
+<!-- CERTIFICATIONS -->
+<!-- ========================================= -->
+
+<section id="certifications" class="py-5">
+    <div class="container">
+        <div class="credential-card">
+            <div>
+                <span class="section-tag">CREDENTIAL</span>
+                <h2 class="section-heading mt-2">IBM Data Science Professional Certificate</h2>
+                <p class="section-subheading mb-0">Verified professional certificate covering data analysis, visualization, Python, and machine-learning foundations.</p>
+            </div>
+            <a class="btn btn-primary" href="https://www.coursera.org/account/accomplishments/professional-cert/certificate/ADOTO1BH0FL7" target="_blank" rel="noopener noreferrer">Verify credential <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </div>
+    </div>
 </section>
 
 <!-- ========================================= -->
@@ -528,11 +526,13 @@
 
         <div class="row g-4">
             {% for project in projects %}
-            <div class="col-lg-6">
-                <article class="project-card">
+            <div class="{% if project.featured %}col-12{% else %}col-lg-6{% endif %}">
+                <article class="project-card{% if project.featured %} project-card-featured{% endif %}">
                     <a class="project-image" href="{% url 'project_detail' project.pk %}" aria-label="View {{ project.title }} details">
                         {% if project.cover_image_url %}
                             <img src="{{ project.cover_image_url }}" alt="{{ project.title }} project screenshot" loading="lazy">
+                        {% elif project.title == "ZIYAMART — E-commerce Marketplace" %}
+                            <img src="{% static 'images/projects/ziyamart/shop-home.png' %}" alt="ZIYAMART storefront for shopping, food, and groceries" loading="lazy">
                         {% else %}
                             <span class="project-image-placeholder"><i class="fas fa-images" aria-hidden="true"></i><span>Project screenshots can be added in Admin</span></span>
                         {% endif %}
@@ -560,5 +560,22 @@
 
 </section>
 
+<section id="contact" class="py-5">
+    <div class="container">
+        <div class="contact-card">
+            <div class="contact-copy">
+                <span class="section-tag">CONTACT</span>
+                <h2 class="section-heading mt-2">Let’s build something useful.</h2>
+                <p class="section-subheading">Based in Delhi, India · Open to full-time opportunities</p>
+                <a class="btn btn-primary" href="mailto:ulhaqanzar444@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email me</a>
+            </div>
+            <div class="contact-links">
+                <a href="https://www.linkedin.com/in/anzar-ul-ha/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn profile</a>
+                <a href="https://github.com/Getanzar" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub projects</a>
+                <a href="mailto:ulhaqanzar444@gmail.com"><i class="fas fa-at" aria-hidden="true"></i> ulhaqanzar444@gmail.com</a>
+            </div>
+        </div>
+    </div>
+</section>
 
 {% endblock %}

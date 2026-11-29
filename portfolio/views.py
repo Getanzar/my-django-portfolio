@@ -45,7 +45,6 @@ def home(request):
         'reviews': reviews,
         'form': form,
         'success': success,
-        'cv_url': profile.cv.url if profile and profile.cv else None,
     }
     return render(request, 'portfolio/home.html', context)
 

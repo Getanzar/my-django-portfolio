@@ -34,6 +34,10 @@
           <figure class="project-gallery-item"><img src="{% static 'images/projects/ziyamart/operations-dashboard.png' %}" alt="ZIYAMART operations dashboard for commerce and local delivery" loading="lazy"><figcaption>Operations dashboard for orders, sellers, customers, and delivery</figcaption></figure>
           {% elif project.title == "Codly AI — Local Coding Assistant" %}
           <figure class="project-gallery-item project-gallery-cover"><img src="{% static 'images/projects/codly/codly-workspace.png' %}" alt="Codly desktop workspace connected to a local Qwen coder model through Ollama" loading="lazy"><figcaption>Codly connects project-aware coding tools to a configurable Ollama model</figcaption></figure>
+          {% elif project.title == "Stock Price Prediction & Analysis" %}
+          <figure class="project-gallery-item project-gallery-cover"><img src="{% static 'images/projects/stock-prediction/stock-prediction-app.png' %}" alt="Stock prediction app with sample prices, model metrics, and a prediction chart" loading="lazy"><figcaption>App interface preview with illustrative sample data; displayed metrics and prices are not live market results.</figcaption></figure>
+          {% elif project.title == "Personal Developer Portfolio" %}
+          <figure class="project-gallery-item project-gallery-cover"><img src="{% static 'images/projects/portfolio/projects-overview.jpg' %}" alt="Portfolio homepage showing featured project cards" loading="lazy"><figcaption>Featured projects on the live portfolio homepage</figcaption></figure>
           {% elif project.cover_image_url %}
           <figure class="project-gallery-item project-gallery-cover"><img src="{{ project.cover_image_url }}" alt="{{ project.title }} screenshot"></figure>
           {% else %}

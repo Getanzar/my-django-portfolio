@@ -18,6 +18,10 @@
                             <img src="{% static 'images/projects/ziyamart/shop-home.png' %}" alt="ZIYAMART storefront for shopping, food, and groceries" loading="lazy">
                         {% elif project.title == "Codly AI — Local Coding Assistant" %}
                             <img src="{% static 'images/projects/codly/codly-workspace.png' %}" alt="Codly desktop AI coding assistant connected to a local Qwen coder model" loading="lazy">
+                        {% elif project.title == "Stock Price Prediction & Analysis" %}
+                            <img src="{% static 'images/projects/stock-prediction/stock-prediction-app.png' %}" alt="Stock price prediction app showing sample data, model metrics, and a prediction chart" loading="lazy">
+                        {% elif project.title == "Personal Developer Portfolio" %}
+                            <img src="{% static 'images/projects/portfolio/projects-overview.jpg' %}" alt="Anzar's portfolio featured projects section" loading="lazy">
                         {% else %}
                             <span class="project-image-placeholder"><i class="fas fa-images" aria-hidden="true"></i><span>Project screenshots can be added in Admin</span></span>
                         {% endif %}

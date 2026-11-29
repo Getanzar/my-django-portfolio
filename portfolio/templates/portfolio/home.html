@@ -1,183 +1,564 @@
-{% extends 'portfolio/base.html' %} 
+{% extends 'portfolio/base.html' %}
 {% load static %}
-{% block title %}Home | Anzar{% endblock %}
+{% block title %}Anzar | Python Full Stack Developer{% endblock %}
 
 {% block content %}
-<section id="hero" class="text-center text-white">
-  <div class="container py-5">
-    {% if user and user.profile_image %}
-      <img src="{{ user.profile_image.url }}" class="rounded-circle shadow mb-4" width="200" alt="Anzar">
-    {% else %}
-      <img src="{% static 'images/default.jpg' %}" class="rounded-circle shadow mb-4" width="160" alt="Default">
-    {% endif %}
-    <h1 class="display-4 fw-bold">Hello, I'm Anzar</h1>
-    <p class="lead">Python full stack developer</p>
-    {% if cv_url %}
-  <a href="{{ cv_url }}" download class="btn btn-light btn-lg mt-3">
-    <i class="fas fa-download"></i> Download CV
-  </a>
-{% else %}
-  <p class="text-muted mt-3">CV not uploaded yet.</p>
-{% endif %}
-  </div>
-</section>
 
-<section id="about">
-  <div class="container section-box">
-    <h2>About Me</h2>
-    <p>I'm a versatile and results-oriented Python developer with a strong command of Django, REST APIs, and backend architecture. I specialize in building clean, scalable, and maintainable web solutions for clients and companies around the world. With hands-on experience in deploying full-stack applications, automating workflows, and integrating third-party services, I bring both technical skill and a freelancer’s agility to every project. I'm passionate about solving real-world problems through code and open to remote roles or freelance collaborations with global teams looking for reliable Python expertise.</p>
+<!-- ========================= -->
+<!-- HERO SECTION -->
+<!-- ========================= -->
 
-<h3 class="mt-4">My Journey as a Developer:</h3>
-<p>
-  <strong>Driven by Curiosity and a Passion for Building</strong><br/>
-  As a developer at the start of my journey, I'm fueled by a relentless curiosity and a passion for turning innovative ideas into tangible solutions. My approach to technology isn't just about writing code; it's about asking "what if?" and "why not?" to uncover new and better ways of doing things. I thrive on the challenge of a blank slate and have a proven ability to independently manage a project from concept to completion.
-  What truly excites me is the process of deconstruction and discovery. I enjoy diving deep into the mechanics of Python, not just to understand how a library works, but to grasp the underlying principles that make it powerful. This curiosity has been the driving force behind my personal projects, where I've had the freedom to experiment, learn, and build applications that I'm proud of.
-</p>
-<p>
-  Managing my own projects has taught me more than just coding. It has instilled in me a sense of ownership and a comprehensive understanding of the development lifecycle. From the initial spark of an idea, through the challenges of debugging, and to the satisfaction of a successful deployment, I've learned to be a resourceful and resilient problem-solver.
-      <ul class="timeline">
-      {% for exp in experiences %}
-      <li>
-        <strong>{{ exp.role }}</strong> at {{ exp.company }}
-        <br><small class="text-muted">{{ exp.start }} – {{ exp.end }}</small>
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
-
-<section id="skills" class="bg-light">
-  <div class="container section-box text-center">
-    <h2>Skills & Tools</h2>
-    <div class="row justify-content-center mt-4">
-      <div class="col-6 col-md-2 mb-4">
-        <i class="fab fa-python fa-3x text-primary"></i>
-        <p class="mt-2">Python</p>
-      </div>
-      <div class="col-6 col-md-2 mb-4">
-        <img src="{% static 'images/django.png' %}" width="48" alt="Django" class="mb-2">
-        <p class="mt-2">Django</p>
-      </div>
-      <div class="col-6 col-md-2 mb-4">
-        <i class="fas fa-database fa-3x text-warning"></i>
-        <p class="mt-2">PostgreSQL</p>
-      </div>
-      <div class="col-6 col-md-2 mb-4">
-        <i class="fab fa-js-square fa-3x text-warning"></i>
-        <p class="mt-2">JavaScript</p>
-      </div>
-      <div class="col-6 col-md-2 mb-4">
-        <i class="fab fa-html5 fa-3x text-danger"></i>
-        <p class="mt-2">HTML5</p>
-      </div>
-      <div class="col-6 col-md-2 mb-4">
-        <i class="fab fa-css3-alt fa-3x text-info"></i>
-        <p class="mt-2">CSS3</p>
-      </div>
-      <div class="col-6 col-md-2 mb-4">
-        <i class="fab fa-github fa-3x text-dark"></i>
-        <p class="mt-2">Git & GitHub</p>
-      </div>
-      <div class="col-6 col-md-2 mb-4">
-        <i class="fab fa-docker fa-3x text-primary"></i>
-        <p class="mt-2">Docker</p>
-      </div>
-      <div class="col-6 col-md-2 mb-4">
-        <i class="fas fa-plug fa-3x text-success"></i>
-        <p class="mt-2">REST APIs</p>
-      </div>
-      <div class="col-6 col-md-2 mb-4">
-        <i class="fas fa-chart-line fa-3x text-info"></i>
-        <p class="mt-2">Pandas / NumPy</p>
-      </div>
-      <div class="col-6 col-md-2 mb-4">
-        <i class="fas fa-brain fa-3x text-warning"></i>
-        <p class="mt-2">Machine Learning</p>
-      </div>
+<section id="hero" class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-8">
+                <span class="hero-tag"><i class="fas fa-code" aria-hidden="true"></i> Python Developer</span>
+                <h1 class="hero-title mt-4">Building intelligent<br><span>software and data-driven solutions.</span></h1>
+                <p class="hero-subtitle mt-4">
+                    I'm Anzar Ul Haq, a Python developer specializing in Django applications, REST APIs,
+                    full-stack development, data analysis and machine learning.
+                </p>
+                <div class="hero-skills mt-4" aria-label="Core technologies">
+                    <span>Python</span><span>Django</span><span>REST APIs</span><span>PostgreSQL</span><span>Machine Learning</span>
+                </div>
+                <div class="hero-buttons mt-5">
+                    <a href="#projects" class="btn btn-primary btn-lg">Explore Projects <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+                    <a href="#contact" class="btn btn-outline-light btn-lg ms-3">Get in touch <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    {% if cv_url %}<a href="{{ cv_url }}" download class="cv-link"><i class="fas fa-download" aria-hidden="true"></i> Download CV</a>{% endif %}
+                </div>
+                <div class="hero-social mt-4" aria-label="Social links">
+                    <a href="https://github.com/Getanzar" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/anzar-ul-haq-2012a537b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="mailto:ulhaqanzar444@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-4 d-none d-lg-block">
+                <div class="hero-toolkit" aria-label="Developer toolkit">
+                    <div class="toolkit-top"><span class="toolkit-dot"></span><span class="toolkit-dot"></span><span class="toolkit-dot"></span><span class="toolkit-label">BUILD · ANALYZE · SHIP</span></div>
+                    <div class="toolkit-code"><span class="code-muted">01</span> <span class="code-purple">from</span> django <span class="code-purple">import</span> apps<br><span class="code-muted">02</span> <span class="code-purple">from</span> sklearn <span class="code-purple">import</span> models<br><span class="code-muted">03</span><br><span class="code-muted">04</span> <span class="code-green">solutions</span> = build(<span class="code-orange">"useful"</span>)<br><span class="code-muted">05</span> <span class="code-green">data</span> = turn_into_insight()</div>
+                    <div class="toolkit-bottom"><span>PYTHON</span><span>DJANGO</span><span>DATA</span></div>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
 </section>
 
-<section id="projects" class="bg-light">
-  <div class="container section-box">
-    <h2>Projects</h2>
-    <div class="row">
-      {% for project in projects %}
-      <div class="col-md-4 mb-4">
-        <div class="card h-100">
-          {% if project.image %}
-            <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}">
-          {% endif %}
-          <div class="card-body">
-  <h5 class="card-title">{{ project.title }}</h5>
-  <p class="card-text text-muted">{{ project.description|truncatewords:20 }}</p>
-  
-  <a href="{% url 'project_detail' project.pk %}" class="btn btn-outline-primary btn-sm">Details</a>
-  
-  {% if project.github_url %}
-    <a href="{{ project.github_url }}" target="_blank" class="btn btn-dark btn-sm ms-2">
-      <i class="fab fa-github"></i> GitHub
-    </a>
-  {% endif %}
-</div>
+<!-- ========================================= -->
+<!-- ABOUT SECTION -->
+<!-- ========================================= -->
+
+<section id="about" class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-tag">ABOUT ME</span>
+
+            <h2 class="section-heading mt-3">
+                Turning Ideas Into Scalable Software
+            </h2>
+
+            <p class="section-subheading mx-auto">
+
+                I build secure, scalable and high-performance web applications
+                using Python, Django and modern backend technologies.
+
+            </p>
 
         </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-<section id="qualifications">
-<div class="container section-box">
-<h2>Qualifications & Certifications</h2>
-<ul class="list-unstyled mt-3">
-<li><strong>Web Development Certification</strong> — Delhi Institute of Computer Science (DICS), New Delhi</li>
-<li><strong>IBM Data Science Professional Certificate (Ongoing)</strong> — Coursera</li>
-</ul>
-</div>
-</section>
-<section id="Reviews" class="bg-light">
-  <div class="container section-box">
-    <h2 class="text-center mb-5">What Clients Say</h2>
-    <div class="row justify-content-center">
-      {% for review in reviews %}
-      <div class="col-lg-6 mb-4 d-flex align-items-stretch">
-        <div class="review-card w-100">
-          <p class="review-text">"{{ review.text }}"</p>
-          <footer class="review-author">— {{ review.author }}</footer>
+
+
+        <div class="row align-items-center gy-5">
+
+            <!-- LEFT -->
+
+            <div class="col-lg-6">
+
+                <h3 class="fw-bold mb-4">
+
+                    Python Full Stack Developer &
+                    IBM Data Science Professional
+
+                </h3>
+
+                <p class="about-text">
+
+                    I'm a self-taught Python developer passionate about solving
+                    real-world business problems with clean, maintainable code.
+                    My expertise includes Django, REST APIs, PostgreSQL,
+                    deployment, automation and backend architecture.
+
+                </p>
+
+                <p class="about-text">
+
+                    Beyond web development, I completed the IBM Data Science
+                    Professional Certificate where I worked with Python,
+                    Pandas, NumPy, data visualization and machine learning
+                    fundamentals.
+
+                </p>
+
+                <p class="about-text">
+
+                    I enjoy building production-ready software—from business
+                    websites and e-commerce platforms to REST APIs and data
+                    driven applications.
+
+                </p>
+
+            </div>
+
+
+            <!-- RIGHT -->
+
+            <div class="col-lg-6">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <div class="about-card">
+
+                            <i class="fas fa-laptop-code"></i>
+
+                            <h5>Full Stack Development</h5>
+
+                            <p>
+
+                                Responsive, scalable and modern web
+                                applications using Django.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="about-card">
+
+                            <i class="fas fa-server"></i>
+
+                            <h5>Backend Engineering</h5>
+
+                            <p>
+
+                                REST APIs, authentication, payments,
+                                databases and deployment.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="about-card">
+
+                            <i class="fas fa-chart-line"></i>
+
+                            <h5>Data Science</h5>
+
+                            <p>
+
+                                IBM Certified in Data Science using
+                                Python, Pandas and Machine Learning.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="about-card">
+
+                            <i class="fas fa-rocket"></i>
+
+                            <h5>Performance</h5>
+
+                            <p>
+
+                                Clean architecture,
+                                optimization and maintainable code.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
-      </div>
-      {% empty %}
-        <div class="col text-center">
-          <p class="text-muted">No reviews have been added yet.</p>
+
+
+        <!-- JOURNEY -->
+
+        <div class="journey-box mt-5">
+
+            <h3 class="mb-4">
+
+                My Journey
+
+            </h3>
+
+            <p>
+
+                My programming journey started with curiosity and quickly
+                became a passion for building useful software. Since then,
+                I've independently developed multiple Django projects,
+                integrated payment gateways, authentication systems,
+                email services, PostgreSQL databases, deployment pipelines,
+                and modern user interfaces.
+
+            </p>
+
+            <p>
+
+                Every project has strengthened my understanding of software
+                architecture, debugging, deployment and writing code that
+                solves practical business problems.
+
+            </p>
+
         </div>
-      {% endfor %}
+
+
+        <!-- WHY HIRE -->
+
+        <div class="row mt-5">
+
+            <div class="col-lg-12">
+
+                <div class="why-box">
+
+                    <h3 class="mb-4">
+
+                        Why Work With Me?
+
+                    </h3>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <ul class="about-list">
+
+                                <li>✔ Clean & Maintainable Code</li>
+
+                                <li>✔ Django & REST API Expertise</li>
+
+                                <li>✔ PostgreSQL Database Design</li>
+
+                                <li>✔ Production Deployment</li>
+
+                            </ul>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <ul class="about-list">
+
+                                <li>✔ Fast Learner</li>
+
+                                <li>✔ Problem Solver</li>
+
+                                <li>✔ Responsive UI Development</li>
+
+                                <li>✔ Continuous Improvement</li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
-  </div>
+
 </section>
 
-<section id="contact">
-  <div class="container section-box">
-    <h2 class="text-center mb-4">Contact Me</h2>
-    
-    {% if success %}
-      <div class="alert alert-success">Your message has been sent successfully!</div>
-    {% endif %}
-    
-    <form method="post" novalidate>
-      {% csrf_token %}
-      <div class="mb-3">
-        {{ form.name.label_tag }} {{ form.name }}
-      </div>
-      <div class="mb-3">
-        {{ form.email.label_tag }} {{ form.email }}
-      </div>
-      <div class="mb-3">
-        {{ form.message.label_tag }} {{ form.message }}
-      </div>
-      <button type="submit" class="btn btn-primary">Send Message</button>
-    </form>
-  </div>
+<!-- ========================================= -->
+<!-- SKILLS SECTION -->
+<!-- ========================================= -->
+
+<section id="skills">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-tag">
+                MY TECH STACK
+            </span>
+
+            <h2 class="section-heading mt-3">
+                Technologies I Work With
+            </h2>
+
+            <p class="section-subheading mx-auto">
+
+                I enjoy building complete software solutions—from backend APIs
+                to responsive user interfaces and data-driven applications.
+
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Backend -->
+
+            <div class="col-lg-4">
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+
+                        <i class="fas fa-server"></i>
+
+                    </div>
+
+                    <h3>Backend Development</h3>
+
+                    <div class="skill-tags">
+
+                        <span>Python</span>
+
+                        <span>Django</span>
+
+                        <span>Django REST Framework</span>
+
+                        <span>REST APIs</span>
+
+                        <span>Authentication</span>
+
+                        <span>JWT</span>
+
+                        <span>Payment Integration</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Frontend -->
+
+            <div class="col-lg-4">
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+
+                        <i class="fas fa-code"></i>
+
+                    </div>
+
+                    <h3>Frontend</h3>
+
+                    <div class="skill-tags">
+
+                        <span>HTML5</span>
+
+                        <span>CSS3</span>
+
+                        <span>Bootstrap</span>
+
+                        <span>JavaScript</span>
+
+                        <span>Responsive Design</span>
+
+                        <span>UI / UX</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Database -->
+
+            <div class="col-lg-4">
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+
+                        <i class="fas fa-database"></i>
+
+                    </div>
+
+                    <h3>Database</h3>
+
+                    <div class="skill-tags">
+
+                        <span>PostgreSQL</span>
+
+                        <span>SQLite</span>
+
+                        <span>Database Design</span>
+
+                        <span>SQL</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Deployment -->
+
+            <div class="col-lg-6">
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+
+                        <i class="fas fa-cloud"></i>
+
+                    </div>
+
+                    <h3>Deployment & Tools</h3>
+
+                    <div class="skill-tags">
+
+                        <span>Git</span>
+
+                        <span>GitHub</span>
+
+                        <span>Render</span>
+
+                        <span>Docker</span>
+
+                        <span>VS Code</span>
+
+                        <span>Linux</span>
+
+                        <span>Postman</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Data Science -->
+
+            <div class="col-lg-6">
+
+                <div class="skill-card">
+
+                    <div class="skill-icon">
+
+                        <i class="fas fa-brain"></i>
+
+                    </div>
+
+                    <h3>Data Science</h3>
+
+                    <div class="skill-tags">
+
+                        <span>Pandas</span>
+
+                        <span>NumPy</span>
+
+                        <span>Matplotlib</span>
+
+                        <span>Scikit-learn</span>
+
+                        <span>Data Analysis</span>
+
+                        <span>Machine Learning</span>
+
+                        <span>Jupyter Notebook</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
+
+<!-- ========================================= -->
+<!-- PROJECTS -->
+<!-- ========================================= -->
+
+<section id="projects">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-tag">
+                MY WORK
+            </span>
+
+            <h2 class="section-heading mt-3">
+                Featured Projects
+            </h2>
+
+            <p class="section-subheading mx-auto">
+
+                Here are some of the real-world applications I've designed,
+                developed and deployed using modern technologies.
+
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+            {% for project in projects %}
+            <div class="col-lg-6">
+                <article class="project-card">
+                    <a class="project-image" href="{% url 'project_detail' project.pk %}" aria-label="View {{ project.title }} details">
+                        {% if project.cover_image_url %}
+                            <img src="{{ project.cover_image_url }}" alt="{{ project.title }} project screenshot" loading="lazy">
+                        {% else %}
+                            <span class="project-image-placeholder"><i class="fas fa-images" aria-hidden="true"></i><span>Project screenshots can be added in Admin</span></span>
+                        {% endif %}
+                    </a>
+                    <div class="project-content">
+                        <div class="project-overline">{% if project.featured %}Featured project{% else %}Project{% endif %}</div>
+                        <h3>{{ project.title }}</h3>
+                        <p>{{ project.short_description|default:project.description|truncatechars:180 }}</p>
+                        <div class="project-stack">
+                            {% for tech in project.technologies.split %}<span>{{ tech }}</span>{% endfor %}
+                        </div>
+                        <div class="project-buttons mt-4">
+                            <a href="{% url 'project_detail' project.pk %}" class="btn btn-primary">Case study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                            {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Live project <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>{% endif %}
+                            {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="project-github" aria-label="{{ project.title }} on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>{% endif %}
+                        </div>
+                    </div>
+                </article>
+            </div>
+            {% empty %}
+            <div class="col-12"><p class="project-empty">Projects are being added. Check back soon.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+
+</section>
+
 
 {% endblock %}

@@ -13,13 +13,73 @@ class Review(models.Model):
 
 class Project(models.Model):
     title = models.CharField(max_length=200)
-    description = models.TextField()
-    image = models.ImageField(upload_to='project_images/')
+
+    short_description = models.CharField(
+            max_length=255,
+            default="",
+            blank=True
+        )
+
+    description = models.TextField(
+        help_text="Full description shown on project detail page."
+    )
+
+    image = models.ImageField(
+        upload_to="project_images/",
+        blank=True,
+        help_text="Optional cover image. Add page screenshots below in the screenshot gallery.",
+    )
+
+    technologies = models.CharField(
+        max_length=255,
+        default="",
+        blank=True
+    )
+
     github_url = models.URLField(blank=True)
+
     live_url = models.URLField(blank=True)
+
+    featured = models.BooleanField(default=False)
+
+    created_at = models.DateField(blank=True, null=True)
+
+    class Meta:
+        ordering = ["-featured", "-id"]
 
     def __str__(self):
         return self.title
+
+    @property
+    def cover_image_url(self):
+        """Return the first available gallery or cover image without broken links."""
+        first_screenshot = next(iter(self.screenshots.all()), None)
+        if first_screenshot and first_screenshot.image:
+            return first_screenshot.image.url
+
+        if self.image and self.image.storage.exists(self.image.name):
+            return self.image.url
+
+        return ""
+
+
+class ProjectImage(models.Model):
+    project = models.ForeignKey(
+        Project,
+        on_delete=models.CASCADE,
+        related_name="screenshots",
+    )
+    image = models.ImageField(upload_to="project_images/gallery/")
+    caption = models.CharField(max_length=160, blank=True)
+    order = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "project screenshot"
+        verbose_name_plural = "project screenshots"
+
+    def __str__(self):
+        return self.caption or f"{self.project.title} screenshot"
 
 class Profile(models.Model):
     name = models.CharField(max_length=100)

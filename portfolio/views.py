@@ -15,7 +15,7 @@ def home(request):
     - Handles the contact form
     """
     profile = Profile.objects.first()
-    projects = Project.objects.all()
+    projects = Project.objects.prefetch_related("screenshots")
     reviews = Review.objects.all()
 
     form = ContactForm()

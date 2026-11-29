@@ -1118,6 +1118,17 @@ body{background:var(--bg);color:var(--text)}
 .contact-links{display:grid;gap:12px;min-width:min(100%,300px);padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
 .contact-links a{display:flex;align-items:center;gap:11px;color:var(--text);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
 .contact-links a i{width:20px;color:var(--primary)}
+
+/* Passport-style portrait for the portfolio hero */
+.hero-profile{position:relative;isolation:isolate;width:min(100%,310px);margin:0 auto;padding:12px;border:1px solid #d5ddd6;border-radius:20px;background:#fffefa;box-shadow:0 24px 60px rgba(24,45,34,.13)}
+.hero-profile::before{position:absolute;z-index:0;inset:18px -14px -14px 26px;border:1px solid #d5ddd6;border-radius:22px;background:linear-gradient(145deg,#e5eee3,#f2eee4);content:""}
+.hero-profile-photo{position:relative;z-index:1;overflow:hidden;aspect-ratio:7/9;border:6px solid #fffefa;border-radius:14px;background:#f3f4f0}
+.hero-profile-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-profile-caption{position:relative;z-index:1;display:grid;gap:3px;padding:13px 7px 3px;text-align:center}
+.hero-profile-name{color:var(--text);font-size:1.05rem;font-weight:700;letter-spacing:-.025em}
+.hero-profile-role{color:var(--muted);font-size:.78rem;font-weight:550}
+@media(max-width:991px){.hero-profile{width:min(100%,270px)}}
+@media(max-width:767px){.hero-profile{width:min(100%,225px)}}
 .contact-links a:hover{color:var(--primary)}
 .project-card-featured{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);min-height:350px}
 .project-card-featured .project-image{height:100%;min-height:350px}

@@ -1,0 +1,11 @@
+{% extends "admin/change_list.html" %}
+{% block content_title %}
+  <h1>Recruiter &amp; visitor analytics</h1>
+  <p>First-party events from the last 30 days. No IP addresses or browser fingerprints are collected.</p>
+  <div class="module" style="display:flex;gap:2rem;padding:1rem;flex-wrap:wrap">
+    <strong>Page views: {{ analytics_30_days.page_view }}</strong>
+    <strong>Resume downloads: {{ analytics_30_days.resume_download }}</strong>
+    <strong>Contact submissions: {{ analytics_30_days.contact_submit }}</strong>
+    <strong>Project inquiries: {{ analytics_30_days.inquiry_submit }}</strong>
+  </div>
+{% endblock %}

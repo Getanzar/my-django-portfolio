@@ -27,8 +27,8 @@
                 </div>
                 <div class="resume-picker mt-4" aria-label="Choose a resume to download">
                     <span class="resume-picker-label">Recruiter resumes</span>
-                    <a href="{% static 'resumes/Anzar_Ul_Haq_Python_Developer_Resume.pdf' %}" download><i class="fas fa-download" aria-hidden="true"></i> Python Developer</a>
-                    <a href="{% static 'resumes/Anzar_Ul_Haq_Data_Analyst_Resume.pdf' %}" download><i class="fas fa-download" aria-hidden="true"></i> Data Analyst</a>
+                    <a href="{% url 'resume_download' 'python' %}" data-resume="python"><i class="fas fa-download" aria-hidden="true"></i> Python Developer</a>
+                    <a href="{% url 'resume_download' 'data' %}" data-resume="data"><i class="fas fa-download" aria-hidden="true"></i> Data Analyst</a>
                 </div>
                 <div class="hero-social mt-4" aria-label="Social links">
                     <a href="https://github.com/Getanzar" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
@@ -52,6 +52,35 @@
 </section>
 
 {% include 'portfolio/project_section.html' %}
+
+<section id="services" class="py-5 services-section">
+    <div class="container">
+        <div class="text-center mb-5"><span class="section-tag">SERVICES</span><h2 class="section-heading mt-3">Practical help for your next build</h2><p class="section-subheading mx-auto">From a clear first version to a reliable production launch.</p></div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3"><article class="service-card"><i class="fas fa-layer-group" aria-hidden="true"></i><h3>Web applications</h3><p>Responsive Django products with authentication, admin workflows, and database design.</p></article></div>
+            <div class="col-md-6 col-lg-3"><article class="service-card"><i class="fas fa-plug" aria-hidden="true"></i><h3>APIs & integrations</h3><p>REST APIs and dependable connections to payments, email, and third-party services.</p></article></div>
+            <div class="col-md-6 col-lg-3"><article class="service-card"><i class="fas fa-chart-column" aria-hidden="true"></i><h3>Data solutions</h3><p>Clean analysis, useful visualizations, and machine-learning prototypes in Python.</p></article></div>
+            <div class="col-md-6 col-lg-3"><article class="service-card"><i class="fas fa-gears" aria-hidden="true"></i><h3>Automation</h3><p>Python workflows that reduce repetitive work and make processes easier to maintain.</p></article></div>
+        </div>
+        <div class="text-center mt-4"><a class="btn btn-primary" href="#inquiry">Tell me about your project <i class="fas fa-arrow-down" aria-hidden="true"></i></a></div>
+    </div>
+</section>
+
+<section id="inquiry" class="py-5 inquiry-section">
+    <div class="container"><div class="inquiry-card">
+        <div><span class="section-tag">FREELANCE INQUIRY</span><h2 class="section-heading mt-2">Have a project in mind?</h2><p class="section-subheading">Share a few details and I’ll follow up by email. Your inquiry is only used to respond to your request.</p><p class="inquiry-note"><i class="fas fa-clock" aria-hidden="true"></i> Typical reply within two business days</p></div>
+        <form method="post" action="{% url 'project_inquiry' %}" class="inquiry-form">
+            {% csrf_token %}
+            {% if inquiry_success %}<div class="alert alert-success" role="status">Thanks for reaching out. Your project inquiry has been received.</div>{% endif %}
+            {% if messages %}{% for message in messages %}<div class="alert alert-success" role="status">{{ message }}</div>{% endfor %}{% endif %}
+            {% if inquiry_form.non_field_errors %}<div class="alert alert-danger">{{ inquiry_form.non_field_errors }}</div>{% endif %}
+            <div class="row g-3">
+                {% for field in inquiry_form %}<div class="col-12 {% if field.name == 'details' %}col-lg-12{% else %}col-md-6{% endif %}"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}</div>{% endfor %}
+            </div>
+            <button class="btn btn-primary mt-3" type="submit" data-conversion="inquiry_submit">Send project inquiry <i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+        </form>
+    </div></div>
+</section>
 
 <!-- ========================================= -->
 <!-- ABOUT SECTION -->
@@ -517,6 +546,17 @@
                 <a href="https://github.com/Getanzar" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub projects</a>
                 <a href="mailto:ulhaqanzar444@gmail.com"><i class="fas fa-at" aria-hidden="true"></i> ulhaqanzar444@gmail.com</a>
             </div>
+        </div>
+        <div class="contact-form-card mt-4">
+            <h3 class="h4 mb-3">A quick question?</h3>
+            {% if success %}<div class="alert alert-success" role="status">Thanks for your message. I’ll get back to you soon.</div>{% endif %}
+            <form method="post" action="{% url 'home' %}#contact" class="contact-form">
+                {% csrf_token %}
+                <div class="row g-3">
+                    {% for field in form %}<div class="col-md-6 {% if field.name == 'message' %}col-md-12{% endif %}"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}</div>{% endfor %}
+                </div>
+                <button class="btn btn-primary mt-3" type="submit">Send a message <i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+            </form>
         </div>
     </div>
 </section>

@@ -1,6 +1,9 @@
 from django.contrib import admin
+from django.utils import timezone
+from datetime import timedelta
+from django.db.models import Count
 
-from .models import ContactMessage, Profile, Project, ProjectImage, Review
+from .models import ContactMessage, Profile, Project, ProjectImage, ProjectInquiry, Review, SiteEvent
 
 
 class ProjectImageInline(admin.TabularInline):
@@ -37,3 +40,38 @@ class ReviewAdmin(admin.ModelAdmin):
 class ContactMessageAdmin(admin.ModelAdmin):
     list_display = ("name", "email", "created_at")
     search_fields = ("name", "email", "message")
+
+
+@admin.register(ProjectInquiry)
+class ProjectInquiryAdmin(admin.ModelAdmin):
+    list_display = ("name", "email", "service", "budget", "status", "created_at")
+    list_filter = ("status", "service", "budget", "created_at")
+    search_fields = ("name", "email", "details")
+    list_editable = ("status",)
+    readonly_fields = ("created_at",)
+    fieldsets = (("Client", {"fields": ("name", "email")}), ("Project", {"fields": ("service", "budget", "timeline", "details")}), ("Follow-up", {"fields": ("status", "created_at")}))
+
+
+@admin.register(SiteEvent)
+class SiteEventAdmin(admin.ModelAdmin):
+    change_list_template = "admin/portfolio/siteevent/change_list.html"
+    list_display = ("event_type", "path", "resume_variant", "created_at")
+    list_filter = ("event_type", "resume_variant", "created_at")
+    search_fields = ("path", "source")
+    readonly_fields = ("event_type", "path", "source", "resume_variant", "created_at")
+    date_hierarchy = "created_at"
+
+    def has_add_permission(self, request):
+        return False
+
+    def changelist_view(self, request, extra_context=None):
+        recent = SiteEvent.objects.filter(created_at__gte=timezone.now() - timedelta(days=30))
+        summary = {row["event_type"]: row["total"] for row in recent.values("event_type").annotate(total=Count("id"))}
+        extra_context = extra_context or {}
+        extra_context["analytics_30_days"] = {
+            "page_view": summary.get("page_view", 0),
+            "resume_download": summary.get("resume_download", 0),
+            "contact_submit": summary.get("contact_submit", 0),
+            "inquiry_submit": summary.get("inquiry_submit", 0),
+        }
+        return super().changelist_view(request, extra_context=extra_context)

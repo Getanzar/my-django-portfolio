@@ -1102,6 +1102,28 @@ body{background:var(--bg);color:var(--text)}
     .project-gallery-item:first-child:nth-last-child(1){grid-column:auto}
 }
 
+.services-section{background:var(--surface,transparent)}
+.service-card,.inquiry-card{height:100%;padding:28px;border:1px solid var(--border,rgba(255,255,255,.1));border-radius:18px;background:var(--card-bg,rgba(255,255,255,.035));box-shadow:0 12px 36px rgba(0,0,0,.08)}
+.service-card{transition:transform .2s ease,border-color .2s ease}
+.service-card:hover{transform:translateY(-4px);border-color:var(--primary)}
+.service-card>i{display:inline-grid;width:48px;height:48px;place-items:center;border-radius:14px;background:rgba(13,110,253,.12);color:var(--primary);font-size:1.2rem}
+.service-card h3{margin:20px 0 10px;font-size:1.12rem;font-weight:700;color:var(--text)}
+.service-card p,.inquiry-note{margin:0;color:var(--muted);line-height:1.7}
+.inquiry-card{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,76px);height:auto;padding:clamp(24px,5vw,54px)}
+.inquiry-card .section-subheading{line-height:1.8}
+.inquiry-note{margin-top:24px;font-size:.92rem}
+.inquiry-note i{margin-right:8px;color:var(--primary)}
+.inquiry-form .form-label{margin-bottom:6px;color:var(--text);font-weight:600}
+.inquiry-form .form-control,.inquiry-form .form-select{min-height:48px;border-color:var(--border,rgba(255,255,255,.2));background-color:var(--input-bg,transparent);color:var(--text)}
+.inquiry-form textarea.form-control{min-height:130px}
+.inquiry-form .form-control:focus,.inquiry-form .form-select:focus{border-color:var(--primary);box-shadow:0 0 0 .2rem rgba(13,110,253,.16)}
+.inquiry-form .form-select option{color:#222}
+.contact-form-card{padding:clamp(22px,4vw,36px);border:1px solid var(--border);border-radius:16px;background:var(--bg2)}
+.contact-form .form-label{font-weight:600;color:var(--text)}
+.contact-form .form-control{min-height:46px;border-color:var(--border);background:var(--bg);color:var(--text)}
+.contact-form textarea.form-control{min-height:125px}
+@media(max-width:767px){.inquiry-card{grid-template-columns:1fr}.service-card{padding:24px}}
+
 /* Recruiter-focused resume links, credentials, and contact details */
 .resume-picker{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
 .resume-picker-label{margin-right:5px;color:var(--muted);font-size:.76rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}

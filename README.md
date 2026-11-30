@@ -56,3 +56,12 @@ In Django Admin, open **Projects** to edit an existing project or choose **Add p
 To add multiple page screenshots, use the **Project screenshots** inline rows at the bottom of the project form. Select an image for each row, add a caption such as “Home page” or “Product details”, set the order, and save the project. The project card uses the first gallery screenshot; the project detail page shows the full gallery.
 
 To add a project later, choose **Add project**, enter its descriptions and links, add any screenshots in the inline gallery, then save. Project details and screenshots are managed in Admin; no template edits are needed.
+
+## Inquiries, analytics, and launch settings
+
+- **Services and freelance inquiry:** The homepage has a services overview and a dedicated project inquiry form. Submissions are saved as project leads.
+- **Lead management:** In `/admin/`, use **Project inquiries** to search, filter, and update each lead's status. Existing contact messages remain available separately.
+- **Recruiter and visitor analytics:** In **Site events**, review page views, Python/Data Analyst resume downloads, contact submissions, and project inquiries. The list summarizes the last 30 days and can be filtered by event and date. Tracking intentionally excludes visitor IPs, cookies, and full user-agent strings; the referrer is reduced to its hostname.
+- **SEO and conversion tracking:** Set `SITE_URL` to the public HTTPS origin (for example, `https://example.com`) to enable canonical links and the sitemap. Set `GOOGLE_ANALYTICS_ID` to an optional GA4 measurement ID to send inquiry and contact lead events to Google Analytics. First-party event logging works without GA4.
+
+The existing `build.sh` runs migrations during deployment. Configure `DJANGO_SECRET_KEY`, `ALLOWED_HOSTS`, and `SITE_URL` in the hosting environment before launch. Set up and verify production email settings if you want contact-form notifications; the project inquiry workflow stores the request in admin.

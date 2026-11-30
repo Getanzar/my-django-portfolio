@@ -100,3 +100,38 @@ class ContactMessage(models.Model):
 
     def __str__(self):
         return f"{self.name} - {self.email}"
+
+
+class ProjectInquiry(models.Model):
+    STATUS_CHOICES = [("new", "New"), ("contacted", "Contacted"), ("in_progress", "In progress"), ("closed", "Closed")]
+    SERVICE_CHOICES = [("web_app", "Web application"), ("api", "API development"), ("data", "Data analysis"), ("automation", "Automation"), ("other", "Other")]
+    BUDGET_CHOICES = [("under_500", "Under $500"), ("500_1500", "$500–$1,500"), ("1500_5000", "$1,500–$5,000"), ("over_5000", "$5,000+"), ("discuss", "Let's discuss")]
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+    service = models.CharField(max_length=20, choices=SERVICE_CHOICES)
+    budget = models.CharField(max_length=20, choices=BUDGET_CHOICES, blank=True)
+    timeline = models.CharField(max_length=100, blank=True)
+    details = models.TextField()
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="new")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.name} — {self.get_service_display()} ({self.created_at:%Y-%m-%d})"
+
+
+class SiteEvent(models.Model):
+    EVENT_CHOICES = [("page_view", "Page view"), ("resume_download", "Resume download"), ("contact_submit", "Contact submitted"), ("inquiry_submit", "Project inquiry submitted")]
+    event_type = models.CharField(max_length=30, choices=EVENT_CHOICES, db_index=True)
+    path = models.CharField(max_length=300, blank=True)
+    source = models.CharField(max_length=500, blank=True)
+    resume_variant = models.CharField(max_length=30, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.get_event_type_display()} — {self.created_at:%Y-%m-%d %H:%M}"
